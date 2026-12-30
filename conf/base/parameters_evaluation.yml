@@ -1,0 +1,11 @@
+# This is a boilerplate parameters config generated for pipeline 'evaluation'
+# using Kedro 1.7.0.
+#
+# Documentation for this file format can be found in "Parameters"
+# Link: https://docs.kedro.org/en/1.7.0/configuration/parameters.html
+
+evaluation:
+  split: val
+  slice_columns: [timeofday, weather, scene]
+  min_images: 30
+  slice_dir: data/07_model_output/slices

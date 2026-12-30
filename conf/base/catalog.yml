@@ -42,3 +42,7 @@ test_result:
 predictions:
   type: pandas.CSVDataset
   filepath: data/07_model_output/predictions.csv
+
+sliced_metrics:
+  type: pandas.CSVDataset
+  filepath: data/08_reporting/sliced_metrics.csv

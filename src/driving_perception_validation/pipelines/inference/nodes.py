@@ -87,8 +87,8 @@ def run_inference(images_manifest: pd.DataFrame, params: dict[str, Any],
             conf = r.boxes.conf.cpu().numpy()
             cls = r.boxes.cls.cpu().numpy().astype(int)
             name = Path(r.path).name
-            for (x1, y1, x2, y2), c, k in zip(xyxy, conf, cls):
-                rows.append((name, int(k), r.names[int(k)], float(c),
+            for (x1, y1, x2, y2), c, cid in zip(xyxy, conf, cls):
+                rows.append((name, int(cid), r.names[int(cid)], float(c),
                              float(x1), float(y1), float(x2), float(y2)))
         logger.info("  %d / %d images done", min(i + chunk, len(paths)), len(paths))
 

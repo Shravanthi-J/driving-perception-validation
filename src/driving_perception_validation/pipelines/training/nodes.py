@@ -1,4 +1,5 @@
-"""Nodes for the training pipeline: YOLO fine-tuning on Apple MPS with MLflow tracking.
+"""
+Nodes for the training pipeline: YOLO fine-tuning on Apple MPS with MLflow tracking.
 
 Ultralytics-only version: this node opens the MLflow run, trains, logs the final
 validation metrics and artifacts, and closes the run. No Kedro hook is needed.

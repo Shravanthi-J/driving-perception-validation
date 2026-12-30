@@ -17,6 +17,8 @@ dependencies = [
     "mlflow>=3.18.0",
     "torch>=2.14.1",
     "ultralytics>=8.4.123",
+    "kedro-viz>=12.6.0",
+    "matplotlib>=3.10.9",
 ]
 
 
