@@ -27,9 +27,13 @@ Note: Dataset files are not committed to this repository.
 ## Baseline Model — YOLOv8n and validation results
 
 Model: YOLOv8n retrained
+
 Precision: 0.552
+
 Recall: 0.390
+
 mAP@50: 0.398
+
 mAP@50–95: 0.214
 
 #### Initial observations:
