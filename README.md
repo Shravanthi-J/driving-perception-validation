@@ -4,18 +4,41 @@
 
 ## Overview
 
-This is your new Kedro project, which was generated using `kedro 1.7.0`.
+An end-to-end computer vision project for developing and evaluating object detection models on driving-scene images using the BDD100K dataset.
+The project uses Kedro to build reproducible pipelines, YOLOv8 for object detection, and MLflow for experiment tracking and model management.
 
-Take a look at the [Kedro documentation](https://docs.kedro.org) to get started.
+## Objectives
 
-## Rules and guidelines
+- Prepare and validate driving-scene image annotations.
+- Build reproducible data preparation and model training pipelines.
+- Train a YOLOv8 object detection baseline.
+- Track experiments and model versions using MLflow.
+- Evaluate detection performance using standard object detection metrics.
+- Investigate performance across driving conditions and object categories.
 
-In order to get the best out of the template:
+## Dataset
 
-* Don't remove any lines from the `.gitignore` file we provide
-* Make sure your results can be reproduced by following a data engineering convention
-* Don't commit data to your repository
-* Don't commit any credentials or your local configuration to your repository. Keep all your credentials and local configuration in `conf/local/`
+BDD100K (Berkeley DeepDrive), The project uses the BDD100K object detection dataset with approximately 80,000 images and 9 object categories. Driving scenes with different environmental and lighting conditions.
+
+Dataset preparation includes annotation conversion from JSON to YOLO format, data-quality checks, and train/validation/test leakage aware splitting.
+
+Note: Dataset files are not committed to this repository.
+
+## Baseline Model — YOLOv8n and validation results
+
+Model: YOLOv8n retrained
+Precision: 0.552
+Recall: 0.390
+mAP@50: 0.398
+mAP@50–95: 0.214
+
+#### Initial observations:
+
+- mAP@50 improved from approximately 0.268 in the first epoch to 0.398 in the final epoch.
+- Training and validation losses decreased during training.
+- Model was not overfitting.
+- Recall was lower than precision, indicating that missed detections require further investigation.
+- The model continued to improve towards the final epoch.
 
 ## How to install dependencies
 
